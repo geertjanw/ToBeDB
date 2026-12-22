@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="945" height="112" viewBox="0 0 945 112">
+<rect width="945" height="112" rx="6" fill="#f6f8fa"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13">
+<text x="16.0" y="30" fill="#cf222e" textLength="132.6">THE CURTAIN RISES</text>
+<text x="156.4" y="30" fill="#cf222e" textLength="46.8">EXEUNT</text>
+<text x="16.0" y="50" fill="#cf222e" textLength="46.8">BANISH</text>
+<text x="70.6" y="50" fill="#cf222e" textLength="31.2">FROM</text>
+<text x="109.6" y="50" fill="#1f2328" textLength="54.6">players</text>
+<text x="172.0" y="50" fill="#cf222e" textLength="46.8">EXEUNT</text>
+<text x="16.0" y="70" fill="#cf222e" textLength="140.4">IT WAS BUT A DREAM</text>
+<text x="164.2" y="70" fill="#cf222e" textLength="46.8">EXEUNT</text>
+<text x="16.0" y="90" fill="#cf222e" textLength="93.6">PRITHEE SHOW</text>
+<text x="117.4" y="90" fill="#0550ae" textLength="124.8">THE TALLY OF ALL</text>
+<text x="250.0" y="90" fill="#cf222e" textLength="148.2">HENCEFORTH KNOWN AS</text>
+<text x="406.0" y="90" fill="#1f2328" textLength="93.6">players_left</text>
+<text x="507.4" y="90" fill="#cf222e" textLength="62.4">FROM OUT</text>
+<text x="577.6" y="90" fill="#1f2328" textLength="54.6">players</text>
+<text x="640.0" y="90" fill="#cf222e" textLength="46.8">EXEUNT</text>
+</g>
+</svg>

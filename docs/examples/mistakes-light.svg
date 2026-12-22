@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="945" height="152" viewBox="0 0 945 152">
+<rect width="945" height="152" rx="6" fill="#f6f8fa"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13">
+<text x="16.0" y="30" fill="#cf222e" textLength="93.6">PRITHEE SHOW</text>
+<text x="117.4" y="30" fill="#cf222e" textLength="78.0">EVERYTHING</text>
+<text x="203.2" y="30" fill="#cf222e" textLength="62.4">FROM OUT</text>
+<text x="273.4" y="30" fill="#1f2328" textLength="54.6">players</text>
+<text x="335.8" y="30" fill="#cf222e" textLength="54.6">WHEREIN</text>
+<text x="398.2" y="30" fill="#cf222e" textLength="46.8">EXEUNT</text>
+<text x="16.0" y="50" fill="#1f2328" textLength="319.8">Parser Error: syntax error at or near &quot;;&quot;</text>
+<text x="16.0" y="90" fill="#cf222e" textLength="93.6">PRITHEE SHOW</text>
+<text x="117.4" y="90" fill="#1f2328" textLength="46.8">colour</text>
+<text x="172.0" y="90" fill="#cf222e" textLength="62.4">FROM OUT</text>
+<text x="242.2" y="90" fill="#1f2328" textLength="54.6">players</text>
+<text x="304.6" y="90" fill="#cf222e" textLength="46.8">EXEUNT</text>
+<text x="16.0" y="110" fill="#1f2328" textLength="514.8">Binder Error: Referenced column &quot;colour&quot; not found in FROM clause!</text>
+<text x="16.0" y="130" fill="#1f2328" textLength="265.2">Candidate bindings: &quot;house&quot;, &quot;woe&quot;</text>
+</g>
+</svg>
