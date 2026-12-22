@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="945" height="112" viewBox="0 0 945 112">
+<rect width="945" height="112" rx="6" fill="#151b23"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13">
+<text x="16.0" y="30" fill="#ff7b72" textLength="93.6">PRITHEE SHOW</text>
+<text x="117.4" y="30" fill="#f0f6fc" textLength="7.8">h</text>
+<text x="125.2" y="30" fill="#f0f6fc" textLength="7.8">.</text>
+<text x="133.0" y="30" fill="#f0f6fc" textLength="31.2">name</text>
+<text x="164.2" y="30" fill="#f0f6fc" textLength="7.8">,</text>
+<text x="179.8" y="30" fill="#79c0ff" textLength="124.8">THE TALLY OF ALL</text>
+<text x="312.4" y="30" fill="#ff7b72" textLength="148.2">HENCEFORTH KNOWN AS</text>
+<text x="468.4" y="30" fill="#f0f6fc" textLength="70.2">headcount</text>
+<text x="538.6" y="30" fill="#f0f6fc" textLength="7.8">,</text>
+<text x="554.2" y="30" fill="#79c0ff" textLength="85.8">THE MEAN OF</text>
+<text x="647.8" y="30" fill="#f0f6fc" textLength="7.8">(</text>
+<text x="655.6" y="30" fill="#f0f6fc" textLength="7.8">p</text>
+<text x="663.4" y="30" fill="#f0f6fc" textLength="7.8">.</text>
+<text x="671.2" y="30" fill="#f0f6fc" textLength="23.4">woe</text>
+<text x="694.6" y="30" fill="#f0f6fc" textLength="7.8">)</text>
+<text x="710.2" y="30" fill="#ff7b72" textLength="148.2">HENCEFORTH KNOWN AS</text>
+<text x="866.2" y="30" fill="#f0f6fc" textLength="62.4">mean_woe</text>
+<text x="16.0" y="50" fill="#ff7b72" textLength="62.4">FROM OUT</text>
+<text x="86.2" y="50" fill="#f0f6fc" textLength="54.6">players</text>
+<text x="148.6" y="50" fill="#f0f6fc" textLength="7.8">p</text>
+<text x="164.2" y="50" fill="#ff7b72" textLength="23.4">WED</text>
+<text x="195.4" y="50" fill="#f0f6fc" textLength="46.8">houses</text>
+<text x="250.0" y="50" fill="#f0f6fc" textLength="7.8">h</text>
+<text x="265.6" y="50" fill="#ff7b72" textLength="31.2">UPON</text>
+<text x="304.6" y="50" fill="#f0f6fc" textLength="7.8">p</text>
+<text x="312.4" y="50" fill="#f0f6fc" textLength="7.8">.</text>
+<text x="320.2" y="50" fill="#f0f6fc" textLength="39.0">house</text>
+<text x="367.0" y="50" fill="#ff7b72" textLength="7.8">=</text>
+<text x="382.6" y="50" fill="#f0f6fc" textLength="7.8">h</text>
+<text x="390.4" y="50" fill="#f0f6fc" textLength="7.8">.</text>
+<text x="398.2" y="50" fill="#f0f6fc" textLength="15.6">id</text>
+<text x="16.0" y="70" fill="#ff7b72" textLength="156.0">GATHERED BY HOUSE OF</text>
+<text x="179.8" y="70" fill="#f0f6fc" textLength="7.8">h</text>
+<text x="187.6" y="70" fill="#f0f6fc" textLength="7.8">.</text>
+<text x="195.4" y="70" fill="#f0f6fc" textLength="31.2">name</text>
+<text x="16.0" y="90" fill="#ff7b72" textLength="46.8">RANKED</text>
+<text x="70.6" y="90" fill="#ff7b72" textLength="15.6">BY</text>
+<text x="94.0" y="90" fill="#f0f6fc" textLength="62.4">mean_woe</text>
+<text x="164.2" y="90" fill="#ff7b72" textLength="148.2">THE MIGHTIEST FIRST</text>
+<text x="320.2" y="90" fill="#ff7b72" textLength="46.8">EXEUNT</text>
+</g>
+</svg>

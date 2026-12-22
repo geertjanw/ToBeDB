@@ -6,6 +6,14 @@ ToBeDB is a DuckDB extension, based on [BattaDB](https://github.com/geertjanw/Ba
 Arabic, and on [EendDB](https://github.com/Dtenwolde/eenddb) by [Dtenwolde](https://github.com/Dtenwolde), which does it in
 Dutch. It targets DuckDB **v2.0.1**; an extension only loads in the DuckDB version it was built for.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/tobedb-dark.svg">
+  <img alt="Example: ToBeDB" src="docs/examples/tobedb-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW name, woe
 FROM OUT players
@@ -13,6 +21,8 @@ WHEREIN woe DOTH EXCEED 1000 WITHAL name BE NOT NAUGHT
 RANKED BY woe THE MIGHTIEST FIRST
 AND BUT 10 NO MORE EXEUNT
 ```
+
+</details>
 
 ## 1. Get it
 
@@ -106,6 +116,14 @@ The setting is new in DuckDB 2.0, take a look at the references below for detail
 
 Create two tables, the houses and the players of *Romeo and Juliet*, with the woe that befalls each of them:
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/3-try-it-dark.svg">
+  <img alt="Example: 3. Try it" src="docs/examples/3-try-it-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 LET THERE BE A TABLE NAMED houses (id A NUMBER SOVEREIGN AND WITHOUT EQUAL, name WORDS) EXEUNT
 ADMIT UNTO houses THESE PLAYERS (1, 'Montague'), (2, 'Capulet') EXEUNT
@@ -119,13 +137,25 @@ ADMIT UNTO players THESE PLAYERS
   (5, 'Mercutio', NAUGHT, '1573-01-20', NAUGHT) EXEUNT
 ```
 
+</details>
+
 Mercutio is kin to the Prince and of neither house, so his house is `NAUGHT`.
 
 **Everything in a table**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/everything-in-a-table-dark.svg">
+  <img alt="Example: Everything in a table" src="docs/examples/everything-in-a-table-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW EVERYTHING FROM OUT players EXEUNT
 ```
+
+</details>
 
 | id | name | woe | born | house |
 |---|---|---|---|---|
@@ -137,9 +167,19 @@ PRITHEE SHOW EVERYTHING FROM OUT players EXEUNT
 
 **Filter: players with less than 1000 woe**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/filter-dark.svg">
+  <img alt="Example: Filter: players with less than 1000 woe" src="docs/examples/filter-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW name, woe FROM OUT players WHEREIN woe FALLETH SHORT OF 1000 EXEUNT
 ```
+
+</details>
 
 | name | woe |
 |---|---|
@@ -148,12 +188,22 @@ PRITHEE SHOW name, woe FROM OUT players WHEREIN woe FALLETH SHORT OF 1000 EXEUNT
 
 **Join and grouping: head count and mean woe per house**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/join-and-grouping-dark.svg">
+  <img alt="Example: Join and grouping: head count and mean woe per house" src="docs/examples/join-and-grouping-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW h.name, THE TALLY OF ALL HENCEFORTH KNOWN AS headcount, THE MEAN OF (p.woe) HENCEFORTH KNOWN AS mean_woe
 FROM OUT players p WED houses h UPON p.house = h.id
 GATHERED BY HOUSE OF h.name
 RANKED BY mean_woe THE MIGHTIEST FIRST EXEUNT
 ```
+
+</details>
 
 | name | headcount | mean_woe |
 |---|---|---|
@@ -164,17 +214,35 @@ Two households, both alike in headcount.
 
 **Left join: the player without a house**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/left-join-dark.svg">
+  <img alt="Example: Left join: the player without a house" src="docs/examples/left-join-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW p.name, h.name HENCEFORTH KNOWN AS house
 FROM OUT players p SINISTER WED houses h UPON p.house = h.id
 WHEREIN h.name BE NAUGHT EXEUNT
 ```
 
+</details>
+
 | name | house |
 |---|---|
 | Mercutio | NULL |
 
 **CASE: the fate of each player**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/case-dark.svg">
+  <img alt="Example: CASE: the fate of each player" src="docs/examples/case-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
 
 ```sql
 PRITHEE SHOW name, CONSIDER PERCHANCE woe DOTH EXCEED 1000 THEN 'tragic hero'
@@ -183,6 +251,8 @@ PRITHEE SHOW name, CONSIDER PERCHANCE woe DOTH EXCEED 1000 THEN 'tragic hero'
                             ELSE ALAS 'supporting player' FINIS HENCEFORTH KNOWN AS fate
 FROM OUT players EXEUNT
 ```
+
+</details>
 
 | name | fate |
 |---|---|
@@ -194,11 +264,21 @@ FROM OUT players EXEUNT
 
 **Window function: order of birth within each house**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/window-function-dark.svg">
+  <img alt="Example: Window function: order of birth within each house" src="docs/examples/window-function-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW name, house, place() ACROSS (PARTED BY house RANKED BY born) HENCEFORTH KNOWN AS entrance
 FROM OUT players
 RANKED BY id EXEUNT
 ```
+
+</details>
 
 | name | house | entrance |
 |---|---|---|
@@ -210,10 +290,20 @@ RANKED BY id EXEUNT
 
 **CTE: count the tragic heroes**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/cte-dark.svg">
+  <img alt="Example: CTE: count the tragic heroes" src="docs/examples/cte-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 GIVEN tragic BEING (PRITHEE SHOW EVERYTHING FROM OUT players WHEREIN woe DOTH EXCEED 1000)
 PRITHEE SHOW THE TALLY OF ALL HENCEFORTH KNOWN AS headcount FROM OUT tragic EXEUNT
 ```
+
+</details>
 
 | headcount |
 |---|
@@ -221,11 +311,21 @@ PRITHEE SHOW THE TALLY OF ALL HENCEFORTH KNOWN AS headcount FROM OUT tragic EXEU
 
 **To be, or not to be: houses with a player of great woe, or with no players at all**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/to-be-or-not-to-be-dark.svg">
+  <img alt="Example: To be, or not to be: houses with a player of great woe, or with no players at all" src="docs/examples/to-be-or-not-to-be-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW name FROM OUT houses h
 WHEREIN TO BE (PRITHEE SHOW 1 FROM OUT players p WHEREIN p.house = h.id WITHAL p.woe DOTH EXCEED 9100)
      OR NOT TO BE (PRITHEE SHOW 1 FROM OUT players p WHEREIN p.house = h.id) EXEUNT
 ```
+
+</details>
 
 | name |
 |---|
@@ -233,10 +333,20 @@ WHEREIN TO BE (PRITHEE SHOW 1 FROM OUT players p WHEREIN p.house = h.id WITHAL p
 
 **Numbers and spans of time, with some words for the sound of them**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/numbers-and-spans-of-time-with-some-words-for-the-sound-of-them-dark.svg">
+  <img alt="Example: Numbers and spans of time, with some words for the sound of them" src="docs/examples/numbers-and-spans-of-time-with-some-words-for-the-sound-of-them-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 FORSOOTH PRITHEE SHOW A SCORE PLUS A DOZEN HIGHT sum, THREESCORE PLUS 10 HIGHT span,
                       DATE '1599-09-21' PLUS A FORTNIGHT HIGHT later IF IT PLEASE THEE EXEUNT
 ```
+
+</details>
 
 | sum | span | later |
 |---|---|---|
@@ -244,9 +354,19 @@ FORSOOTH PRITHEE SHOW A SCORE PLUS A DOZEN HIGHT sum, THREESCORE PLUS 10 HIGHT s
 
 **In lower case**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/in-lower-case-dark.svg">
+  <img alt="Example: In lower case" src="docs/examples/in-lower-case-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 prithee show name from out players wherein woe betwixt 0 and 9100 withal house amongst (1, 2) ranked by name exeunt
 ```
+
+</details>
 
 | name |
 |---|
@@ -255,9 +375,19 @@ prithee show name from out players wherein woe betwixt 0 and 9100 withal house a
 
 **Old and modern mixed**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/old-and-modern-mixed-dark.svg">
+  <img alt="Example: Old and modern mixed" src="docs/examples/old-and-modern-mixed-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 PRITHEE SHOW name, count(*) OVER () AS total FROM OUT players RANKED BY id LIMIT 1 EXEUNT
 ```
+
+</details>
 
 | name | total |
 |---|---|
@@ -265,11 +395,21 @@ PRITHEE SHOW name, count(*) OVER () AS total FROM OUT players RANKED BY id LIMIT
 
 **Update and delete**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/update-and-delete-dark.svg">
+  <img alt="Example: Update and delete" src="docs/examples/update-and-delete-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 AMEND players MAKING woe = 1200 WHEREIN id = 5 EXEUNT
 BANISH FROM players WHEREIN id = 3 EXEUNT
 PRITHEE SHOW name, woe FROM OUT players RANKED BY id EXEUNT
 ```
+
+</details>
 
 | name | woe |
 |---|---|
@@ -280,6 +420,14 @@ PRITHEE SHOW name, woe FROM OUT players RANKED BY id EXEUNT
 
 **A transaction that is undone**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/a-transaction-that-is-undone-dark.svg">
+  <img alt="Example: A transaction that is undone" src="docs/examples/a-transaction-that-is-undone-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
+
 ```sql
 THE CURTAIN RISES EXEUNT
 BANISH FROM players EXEUNT
@@ -287,11 +435,21 @@ IT WAS BUT A DREAM EXEUNT
 PRITHEE SHOW THE TALLY OF ALL HENCEFORTH KNOWN AS players_left FROM OUT players EXEUNT
 ```
 
+</details>
+
 | players_left |
 |---|
 | 4 |
 
 **Mistakes** are reported as usual, here for an unfinished `WHEREIN` and a column that does not exist:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/mistakes-dark.svg">
+  <img alt="Example: Mistakes" src="docs/examples/mistakes-light.svg">
+</picture>
+
+<details>
+<summary>Copy as text</summary>
 
 ```
 PRITHEE SHOW EVERYTHING FROM OUT players WHEREIN EXEUNT
@@ -301,6 +459,8 @@ PRITHEE SHOW colour FROM OUT players EXEUNT
 Binder Error: Referenced column "colour" not found in FROM clause!
 Candidate bindings: "house", "woe"
 ```
+
+</details>
 
 Results come back with `NULL`, `true` and `false`: ToBeDB translates what you type, not what DuckDB prints.
 
@@ -374,6 +534,8 @@ The vocabulary is Shakespearean in spirit, not a reconstruction: corrections and
 2. Run `python3 src/generate_words.py`. It reports words used twice, words with an apostrophe, and words that already are
    a modern keyword.
 3. Run `make`.
+4. Run `python3 scripts/highlight_readme.py`, also after changing an example in this README. It draws the examples in
+   colour, because GitHub only colours modern SQL.
 
 ## Tests
 
