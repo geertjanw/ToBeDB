@@ -1,0 +1,122 @@
+# SQL keyword<TAB>Shakespearean spelling(s), separated by |  -- the first is the canonical one; a spelling can be several words
+# Keywords that are not listed keep their modern spelling.
+SELECT	prithee show|prithee|pray show
+FROM	from out|forth from
+WHERE	wherein|wheresoever
+AND	withal|moreover
+OR	or mayhap
+AS	henceforth known as|known as|hight|yclept|being
+ORDER	ranked|ordered|arrayed|marshalled
+GROUP	gathered
+HAVING	suffering only those whose|keeping only those whose
+QUALIFY	admitting only those whose
+LIMIT	and but|at most|yield but
+OFFSET	after the first|passing over
+ASC	the meanest first|upward
+DESC	the mightiest first|downward
+DISTINCT	sundry|each but once
+ALL	every one
+INSERT	admit
+INTO	unto
+VALUES	these players|these|namely
+UPDATE	amend|mend
+SET	making|decree
+DELETE	banish
+CREATE	let there be|conjure
+DROP	lay waste to|raze
+ALTER	reform|refashion
+TRUNCATE	purge
+ADD	bestow
+RENAME	rechristen
+TABLE	ledger
+VIEW	vision
+SCHEMA	realm|dominion
+DATABASE	kingdom
+SEQUENCE	succession
+MACRO	incantation
+TYPE	kind
+ENUM	one of
+PRIMARY	sovereign
+UNIQUE	peerless|without equal
+FOREIGN	outlandish
+REFERENCES	beholden to|sworn to
+CHECK	ensure
+DEFAULT	failing which
+NULL	naught
+NULLS	naughts
+TRUE	aye|sooth
+FALSE	nay
+IS	be|art
+IN	among|amongst
+BETWEEN	betwixt
+LIKE	resembling|in the likeness of
+ILIKE	loosely resembling
+EXISTS	to be|there be|there existeth
+CASE	consider
+WHEN	perchance|should
+ELSE	else alas|alas|otherwise
+END	finis
+JOIN	wed|wedded to
+ON	upon
+USING	by means of|by way of
+LEFT	sinister
+RIGHT	dexter
+FULL	whole|entire
+INNER	inward
+OUTER	outward
+CROSS	athwart|crosswise
+NATURAL	by nature
+UNION	together with
+INTERSECT	in common with
+EXCEPT	save|barring
+WITH	given
+RECURSIVE	ever returning|recurring
+OVER	across
+PARTITION	parted
+PRECEDING	foregoing|aforegoing
+FOLLOWING	ensuing
+CURRENT	this present|present
+UNBOUNDED	boundless
+WINDOW	casement
+FILTER	sifted
+FIRST	foremost
+LAST	hindmost
+CAST	transmute
+TRY_CAST	essay to transmute|essay_transmute
+EXTRACT	pluck
+INTERVAL	a span of|span
+EXCLUDE	withholding
+REPLACE	supplant
+RETURNING	yielding|rendering
+CONFLICT	quarrel|strife
+IGNORE	heed not
+CASCADE	and all therein
+TEMP	fleeting|ephemeral
+TEMPORARY	fleeting|ephemeral
+BEGIN	the curtain rises|act i
+COMMIT	so it is writ|so be it
+ROLLBACK	it was but a dream
+EXPLAIN	unfold|expound
+DESCRIBE	limn|portray
+SHOW	reveal|disclose
+SUMMARIZE	abridge|epitomize
+COPY	transcribe
+USE	repair to
+RESET	restore
+CALL	invoke
+LOAD	summon
+ATTACH	annex
+DETACH	sever
+COALESCE	whichever be not naught|first_not_naught
+VARCHAR	words
+TEXT	prose
+INT	a number|a whole number
+INTEGER	a number|a whole number
+BIGINT	a number most vast|a vast number
+SMALLINT	a number most small|a small number
+BOOLEAN	a truth|truth
+DOUBLE	a fraction|a number with fractions
+DEC	a reckoning
+DECIMAL	a reckoning
+TIMESTAMP	a moment|an instant
+TIME	a time of day

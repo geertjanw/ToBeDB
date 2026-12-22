@@ -1,0 +1,133 @@
+diff --git a/tools/shell/linenoise/highlighting.cpp b/tools/shell/linenoise/highlighting.cpp
+index ae76682b..4f6a788f 100644
+--- a/tools/shell/linenoise/highlighting.cpp
++++ b/tools/shell/linenoise/highlighting.cpp
+@@ -7,7 +7,9 @@
+ #include "duckdb/parser/peg/compiled_grammar.hpp"
+ #include "duckdb/common/string.hpp"
+ #include "shell_highlight.hpp"
++#include "shell_state.hpp"
+ #include "duckdb/parser/peg/tokenizer/highlight_tokenizer.hpp"
++#include "duckdb/main/connection.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -40,13 +42,42 @@ static tokenType convertToken(TokenType token_type) {
+ 	}
+ }
+ 
++//! The grammar of the active connection, which depends on the dialect it uses - or nullptr if there is no connection
++static shared_ptr<CompiledGrammar> GetActiveGrammar() {
++	auto &state = duckdb_shell::ShellState::Get();
++	if (!state.conn) {
++		return nullptr;
++	}
++	try {
++		return CompiledGrammar::Get(*state.conn->context);
++	} catch (std::exception &) {
++		// never let highlighting get in the way of typing
++		return nullptr;
++	}
++}
++
++//! Whether the token is a word that the dialect reads as an operator, a number or the end of the statement, such as
++//! DOTH EXCEED for > and EXEUNT for ; - these words are coloured as keywords
++static bool IsDialectWord(const string &sql, const MatcherToken &token) {
++	if (token.type != TokenType::OPERATOR && token.type != TokenType::NUMBER_LITERAL &&
++	    token.type != TokenType::TERMINATOR) {
++		return false;
++	}
++	return token.offset < sql.size() && StringUtil::CharacterIsAlpha(sql[token.offset]);
++}
++
+ static vector<highlightToken> GetParseTokens(char *buf, size_t len) {
+ 	string sql(buf, len);
+ 	vector<highlightToken> tokens;
+ 	HighlightTokenizerBehavior behavior(sql);
+-	auto &keyword_helper = DuckDBKeywordHelper::Instance();
+-	Tokenizer tokenizer(keyword_helper);
+-	tokenizer.TokenizeInput(behavior);
++	auto grammar = GetActiveGrammar();
++	auto &keyword_helper = grammar ? grammar->GetKeywordHelper() : DuckDBKeywordHelper::Instance();
++	if (grammar) {
++		grammar->GetTokenizer().TokenizeInput(behavior);
++	} else {
++		Tokenizer tokenizer(keyword_helper);
++		tokenizer.TokenizeInput(behavior);
++	}
+ 	auto &matcher_tokens = behavior.tokens;
+ 	vector<SimplifiedToken> result;
+ 	result.reserve(matcher_tokens.size());
+@@ -57,6 +88,8 @@ static vector<highlightToken> GetParseTokens(char *buf, size_t len) {
+ 		} else if (token.type == TokenType::IDENTIFIER && keyword_helper.IsGrammarWord(token.text)) {
+ 			// a word the grammar matches literally that is in none of the keyword lists, e.g. REPOSITORY
+ 			new_token.type = tokenType::TOKEN_KEYWORD;
++		} else if (IsDialectWord(sql, token)) {
++			new_token.type = tokenType::TOKEN_KEYWORD;
+ 		} else {
+ 			new_token.type = convertToken(token.type);
+ 		}
+diff --git a/tools/shell/shell.cpp b/tools/shell/shell.cpp
+index 80e65459..40c482d0 100644
+--- a/tools/shell/shell.cpp
++++ b/tools/shell/shell.cpp
+@@ -2897,11 +2897,35 @@ int ShellState::DoMetaCommand(const string &zLine) {
+ 	return rc;
+ }
+ 
++static bool IsWordCharacter(char c) {
++	return StringUtil::CharacterIsAlphaNumeric(c) || c == '_' || c == '$' || static_cast<unsigned char>(c) >= 0x80;
++}
++
++//! EXEUNT ends a statement as well, like a semicolon does: it is what the players do at the end of a scene. Returns
++//! whether the word is at position z of the text that starts at zStart.
++static bool IsExeunt(const char *zStart, const char *z) {
++	static constexpr const char *EXEUNT = "exeunt";
++	if (z > zStart && IsWordCharacter(z[-1])) {
++		return false;
++	}
++	for (idx_t i = 0; i < 6; i++) {
++		if (StringUtil::CharacterToLower(z[i]) != EXEUNT[i]) {
++			return false;
++		}
++	}
++	return !IsWordCharacter(z[6]);
++}
++
+ /*
+ ** Return TRUE if a semicolon occurs anywhere in the first N characters
+ ** of string z[].
+ */
+ static bool line_contains_semicolon(const char *z, idx_t N) {
++	for (idx_t i = 0; i + 6 <= N; i++) {
++		if (IsExeunt(z, z + i)) {
++			return true;
++		}
++	}
+ 	for (idx_t i = 0; i < N; i++) {
+ 		if (z[i] == ';') {
+ 			return true;
+@@ -2975,6 +2999,7 @@ static const char *skipDollarQuotedString(const char *zSql, const char *delimite
+ 
+ bool ShellState::SQLIsComplete(const char *zSql) {
+ 	auto state = SQLParseState::NORMAL;
++	auto zStart = zSql;
+ 
+ 	for (; *zSql; zSql++) {
+ 		SQLParseState next_state;
+@@ -2982,6 +3007,15 @@ bool ShellState::SQLIsComplete(const char *zSql) {
+ 		case ';':
+ 			next_state = SQLParseState::SEMICOLON;
+ 			break;
++		case 'e':
++		case 'E':
++			if (IsExeunt(zStart, zSql)) {
++				zSql += 5;
++				next_state = SQLParseState::SEMICOLON;
++			} else {
++				next_state = SQLParseState::NORMAL;
++			}
++			break;
+ 		case ' ':
+ 		case '\r':
+ 		case '\t':

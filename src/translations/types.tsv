@@ -1,0 +1,6 @@
+# DuckDB type<TAB>Shakespearean spelling(s), separated by |  -- the first is the canonical one
+TEXT	prose
+TINYINT	trifle
+HUGEINT	multitude
+UUID	seal
+BLOB	parcel

@@ -1,0 +1,57 @@
+# name: test/sql/tobedb.test
+# description: test the Shakespearean dialect (the larger suite is test/test_tobedb.py)
+# group: [sql]
+
+require tobedb
+
+statement error
+PRITHEE SHOW 1;
+----
+Parser Error
+
+statement ok
+SET current_dialect = 'shakespearean';
+
+statement ok
+LET THERE BE A TABLE NAMED players (id A NUMBER SOVEREIGN AND WITHOUT EQUAL, name WORDS);
+
+statement ok
+ADMIT UNTO players THESE PLAYERS (1, 'Romeo'), (2, 'Juliet');
+
+query IT
+PRITHEE SHOW id, name FROM OUT players WHEREIN id DOTH EXCEED 1;
+----
+2	Juliet
+
+# in lower case, the modern words next to the old ones, and EXEUNT at the end
+query I
+prithee show count(*) FROM players EXEUNT
+----
+2
+
+query I
+PRITHEE SHOW THE TALLY OF ALL FROM OUT players WHEREIN name BE NOT NAUGHT;
+----
+2
+
+# a keyword used as a name keeps its spelling
+statement ok
+REFORM TABLE players BESTOW COLUMN kind PROSE;
+
+query T
+PRITHEE SHOW column_name FROM OUT (LIMN players) WHEREIN column_name = 'kind';
+----
+kind
+
+statement error
+PRITHEE SHOW EVERYTHING FROM OUT WHEREIN;
+----
+Parser Error
+
+statement ok
+RESET current_dialect;
+
+statement error
+PRITHEE SHOW 1;
+----
+Parser Error

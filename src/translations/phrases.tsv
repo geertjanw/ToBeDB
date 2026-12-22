@@ -1,0 +1,41 @@
+# What it stands for<TAB>Shakespearean spelling(s), separated by |  -- words and phrases that are more or less than one keyword:
+# several keywords, operators, numbers, the end of a statement (;), or nothing at all (none)
+;	exeunt
+(none)	forsooth|verily|methinks|hark|zounds|marry|no more|if it please thee|i pray thee
+>	doth exceed|do exceed|exceedeth|exceeds|exceed|surpasseth|is greater than
+<	falleth short of|doth fall short of|do fall short of|falls short of|fall short of|is less than
+>=	is no less than|is at least
+<=	is no more than|is at most
+=	equalleth|equals|doth equal|do equal|is equal to
+<>	differeth from|differs from|doth differ from|do differ from|is not equal to
++	plus|added to
+-	less|minus
+*	times|multiplied by|everything|all things|the lot
+/	divided by|sundered by
+||	joined with|conjoined with
+count ( * )	the tally of all|the count of all
+count	the tally of
+sum	the sum of
+avg	the mean of
+max	the mightiest of
+min	the meanest of
+NOT NULL	never naught
+NOT EXISTS	not to be|there be not|there be no
+IF NOT EXISTS	should none exist|if none exist
+IF EXISTS	should it exist|if it exist
+CREATE TABLE	let there be a table named|let there be a ledger named
+CREATE VIEW	let there be a vision named
+PRIMARY KEY	sovereign and without equal
+GROUP BY	gathered by house of
+DO NOTHING	suffer it
+DATE	a day|a date
+INTERVAL 14 DAYS	a fortnight
+INTERVAL 7 DAYS	a sennight
+INTERVAL 12 MONTHS	a twelvemonth
+2	a brace
+12	a dozen
+20	a score
+40	twoscore
+60	threescore
+80	fourscore
+144	a gross
